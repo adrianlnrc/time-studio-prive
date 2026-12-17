@@ -1,0 +1,42 @@
+{
+ "estado": "aprovar",
+ "por": "Criativo",
+ "roteiro": "",
+ "comentario": "",
+ "criado": "2026-12-16T18:00:00Z",
+ "id": "p3-resultado",
+ "titulo": "Antes e depois da semana",
+ "formato": "resultado",
+ "dia": "2026-12-19",
+ "legenda": "Mesma pessoa, 40 minutos de diferença.\nManda para aquele amigo que está devendo um corte.\n\n🔱 Studio Privé — Elegância em cada detalhe.",
+ "slides": [
+  {
+   "t": "foto",
+   "rotulo": "Antes",
+   "titulo": "Antes"
+  },
+  {
+   "t": "foto",
+   "rotulo": "Depois",
+   "titulo": "Depois"
+  },
+  {
+   "t": "fim",
+   "rotulo": "Agenda",
+   "titulo": "O próximo *é você*.",
+   "texto": "Corte a partir de R$ 50, com hora marcada.",
+   "chamada": "Marque pelo link da bio"
+  }
+ ],
+ "conferir": [
+  {
+   "t": "O cliente da foto autorizou o uso da imagem",
+   "ok": false
+  },
+  {
+   "t": "Publicar em collab com o perfil de quem fez o corte",
+   "ok": false
+  }
+ ],
+ "antes": ""
+}

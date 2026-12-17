@@ -1,0 +1,27 @@
+{
+ "estado": "aprovar",
+ "por": "Criativo",
+ "roteiro": "",
+ "comentario": "",
+ "criado": "2026-12-16T18:00:00Z",
+ "id": "p6-fimdeano",
+ "titulo": "A ceia tem hora marcada",
+ "formato": "frase",
+ "dia": "2026-12-23",
+ "legenda": "A roupa já está separada. E o cabelo?\nOs últimos horários antes do Natal estão no link da bio.\n\n🔱 Studio Privé — Elegância em cada detalhe.",
+ "slides": [
+  {
+   "t": "frase",
+   "rotulo": "Fim de ano",
+   "titulo": "A ceia tem hora marcada. *Seu corte* também devia ter.",
+   "texto": ""
+  }
+ ],
+ "conferir": [
+  {
+   "t": "Ainda há horário até 24/12 (confira no Salonsoft)",
+   "ok": false
+  }
+ ],
+ "antes": ""
+}

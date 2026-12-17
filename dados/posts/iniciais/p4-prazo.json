@@ -1,0 +1,58 @@
+{
+ "estado": "aprovar",
+ "por": "Criativo",
+ "roteiro": "",
+ "comentario": "",
+ "criado": "2026-12-16T18:00:00Z",
+ "id": "p4-prazo",
+ "titulo": "Seu corte tem prazo",
+ "formato": "carrossel",
+ "dia": "2026-12-21",
+ "legenda": "O corte não estragou. Ele só cresceu.\nArrasta para ver quando voltar e já deixa o próximo marcado.\nO link está na bio.\n\n🔱 Studio Privé — Elegância em cada detalhe.",
+ "slides": [
+  {
+   "t": "capa",
+   "rotulo": "Corte",
+   "titulo": "Seu corte tem *prazo*.",
+   "texto": "E a nuca costuma avisar antes do espelho."
+  },
+  {
+   "t": "texto",
+   "rotulo": "Corte",
+   "titulo": "Quanto o cabelo cresce?",
+   "texto": "Em média, pouco mais de *1 cm por mês*. Varia de pessoa para pessoa.",
+   "fonte": "Academia Americana de Dermatologia (AAD)"
+  },
+  {
+   "t": "texto",
+   "rotulo": "Corte",
+   "titulo": "Onde aparece primeiro",
+   "texto": "Na nuca, nas laterais e no contorno.\nSão as partes mais curtas, então qualquer milímetro muda o desenho."
+  },
+  {
+   "t": "lista",
+   "rotulo": "Corte",
+   "titulo": "Quando voltar",
+   "itens": "Degradê | 15 dias\nCorte social | 20 a 30 dias\nBarba desenhada | 15 dias",
+   "texto": "Quer só manter o contorno entre um corte e outro? O pezinho leva 10 minutos."
+  },
+  {
+   "t": "fim",
+   "rotulo": "Agenda",
+   "titulo": "Saia daqui com *o próximo marcado*.",
+   "texto": "",
+   "chamada": "Marque pelo link da bio"
+  }
+ ],
+ "conferir": [
+  {
+   "t": "Os prazos de retorno são os que o Felipe indica",
+   "ok": false
+  },
+  {
+   "t": "A frase da AAD foi lida no site aad.org",
+   "ok": false
+  }
+ ],
+ "antes": ""
+}

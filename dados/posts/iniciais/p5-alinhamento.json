@@ -1,0 +1,31 @@
+{
+ "estado": "aprovar",
+ "por": "Criativo",
+ "roteiro": "1. Cabelo armado, cliente de frente para o espelho (2 s). Texto na tela: \"Todo dia a mesma briga\".\n2. Mãos do Felipe separando a mecha, bem de perto (3 s).\n3. O alinhamento acontecendo, câmera parada (5 s). Texto: \"40 minutos\".\n4. O cliente passa a mão no cabelo pronto (3 s), sem corte.\n5. Cliente olhando para a câmera (2 s). Texto: \"Marque pelo link da bio\".",
+ "comentario": "",
+ "criado": "2026-12-16T18:00:00Z",
+ "id": "p5-alinhamento",
+ "titulo": "Reel do alinhamento",
+ "formato": "reel",
+ "dia": "2026-12-22",
+ "legenda": "Tem cabelo que acorda brigando com você.\nAlinhamento dos fios: 40 minutos, a partir de R$ 100.\nDá para fazer junto com o corte. O link está na bio.\n\n🔱 Studio Privé — Elegância em cada detalhe.",
+ "slides": [
+  {
+   "t": "capa",
+   "rotulo": "Alinhamento dos fios",
+   "titulo": "Seu cabelo acorda *brigando* com você?",
+   "texto": ""
+  }
+ ],
+ "conferir": [
+  {
+   "t": "Como o Felipe explica o alinhamento e quanto tempo dura",
+   "ok": false
+  },
+  {
+   "t": "O cliente do vídeo autorizou o uso da imagem",
+   "ok": false
+  }
+ ],
+ "antes": ""
+}

@@ -1,0 +1,46 @@
+{
+ "estado": "aprovar",
+ "por": "Criativo",
+ "roteiro": "",
+ "comentario": "",
+ "criado": "2026-12-16T18:00:00Z",
+ "id": "p1-precos",
+ "titulo": "Quanto custa se cuidar aqui",
+ "formato": "servico",
+ "dia": "2026-12-17",
+ "legenda": "Preço na mesa, sem precisar chamar no Direct.\nEscolhe o serviço, escolhe o horário e vem.\nO link está na bio.\n\n🔱 Studio Privé — Elegância em cada detalhe.",
+ "slides": [
+  {
+   "t": "capa",
+   "rotulo": "Serviços",
+   "titulo": "Quanto custa *se cuidar* aqui?",
+   "texto": "Serviço, tempo e valor. Sem surpresa no final."
+  },
+  {
+   "t": "lista",
+   "rotulo": "Corte e barba",
+   "titulo": "O básico bem feito",
+   "itens": "Corte | 40 min | R$ 50\nBarba | 40 min | R$ 50\nCorte e barba | 1h20 | R$ 90\nPezinho | 10 min | R$ 15\nSobrancelha | 20 min | R$ 20"
+  },
+  {
+   "t": "lista",
+   "rotulo": "Tratamento",
+   "titulo": "Para o fio",
+   "itens": "Alinhamento dos fios | 40 min | R$ 100\nCorte + alinhamento | 1h20 | R$ 140\nCorte + barba + alinhamento | 2h | R$ 180\nHidratação | 20 min | R$ 30\nLavagem | 10 min | R$ 15"
+  },
+  {
+   "t": "fim",
+   "rotulo": "Agenda",
+   "titulo": "Agora é só escolher *o horário*.",
+   "texto": "Valores a partir de. Atendimento com hora marcada em Vicente Pires.",
+   "chamada": "Marque pelo link da bio"
+  }
+ ],
+ "conferir": [
+  {
+   "t": "Os preços ainda são os do Salonsoft (copiados em 16/12)",
+   "ok": false
+  }
+ ],
+ "antes": ""
+}

@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Mesa de criativos</title>
+<meta name="claude:search" content="Mesa de criativos de uma barbearia: cria, edita, aprova e baixa posts de Instagram (carrossel, frase, foto, story de horários livres e capa de reel). Mostra a prévia do feed e do story, a legenda e a grade do perfil. Usa as cores da marca. Também chamada de editor de posts, calendário de conteúdo ou aprovador de criativos.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&display=swap">
+<style>
+:root{color-scheme:dark;--bg:#121211;--p:#1c1b19;--p2:#282623;--l:#3a3732;--ink:#f3efe6;--m:#b3ada1;--a:#e3a355;--ok:#8fc79a;--err:#f08d76}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}body{background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;overflow-x:clip;padding-bottom:88px}
+h1,h2,h3{font-family:"Space Grotesk",Inter,sans-serif;font-weight:600;line-height:1.1;margin:0;letter-spacing:-.01em}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer;min-height:44px;border:0;border-radius:10px;background:var(--p2);padding:8px 16px;font-weight:500}
+button:hover{background:#34312c}button:disabled{opacity:.45;cursor:default}
+button.pri{background:var(--a);color:var(--sa,#1a1208);font-weight:600}button.pri:hover{background:var(--a);filter:brightness(1.1)}
+button.lim{background:none;color:var(--m);padding:8px 10px}button.lim:hover{color:var(--ink);background:var(--p2)}
+:focus-visible{outline:2px solid var(--a);outline-offset:2px}
+input,select,textarea{width:100%;background:var(--bg);border:1px solid var(--l);border-radius:10px;padding:10px 12px;min-height:44px}
+textarea{resize:vertical;line-height:1.45;field-sizing:content;min-height:72px;max-height:340px}
+label{display:block;font-size:14px;color:var(--m);margin:0 0 14px}label>*{margin-top:5px;font-size:16px;color:var(--ink)}
+header{display:flex;flex-wrap:wrap;gap:8px 20px;align-items:center;padding:14px max(16px,2.5vw);border-bottom:1px solid var(--l)}
+header h1{font-size:22px;margin-right:auto}
+nav,.fila,.minis{scrollbar-width:none}nav{display:flex;gap:4px;overflow-x:auto}nav button{flex:none;background:none;color:var(--m)}nav button[aria-selected=true]{background:var(--ink);color:#121211}
+#aviso{padding:10px max(16px,2.5vw);background:#3a2a16;font-size:15px}#aviso:empty{display:none}
+main{padding:20px max(16px,2.5vw);max-width:1440px;margin:auto}
+.mesa{display:grid;grid-template-columns:270px minmax(0,400px) minmax(0,1fr);gap:28px;align-items:start}
+.fila h3{font-size:15px;color:var(--m);font-weight:500;margin:18px 0 8px;font-family:Inter}.fila h3:first-child{margin-top:0}
+.it{display:grid;grid-template-columns:52px 1fr;gap:12px;align-items:center;width:100%;text-align:left;background:none;padding:8px;margin-bottom:2px;font-weight:400}
+.it[aria-current=true]{background:var(--p2)}.it canvas{width:52px;border-radius:5px;display:block}.it b{display:block;color:var(--ink);font-weight:600;font-size:15px;line-height:1.3}.it span{font-size:14px;color:var(--m)}.it i{font-style:normal;display:none}
+.tel{background:#000;border:1px solid var(--l);border-radius:18px;overflow:hidden}
+.ig{display:flex;align-items:center;gap:10px;padding:11px 13px;font-size:14px;font-weight:600}.ig i{width:30px;height:30px;border-radius:50%;background:#1c1b19;border:1.5px solid var(--ink);display:grid;place-items:center;font:600 9px "Space Grotesk"}
+.trilho{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}.trilho canvas{flex:0 0 100%;width:100%;scroll-snap-align:center;display:block}
+.pts{display:flex;gap:5px;justify-content:center;padding:10px}.pts i{width:6px;height:6px;border-radius:50%;background:#555}.pts i.on{background:var(--a)}
+.leg{padding:0 13px 14px;font-size:14px;white-space:pre-wrap;line-height:1.4;max-height:170px;overflow:auto;overflow-wrap:anywhere}
+.seg{display:flex;gap:4px;background:var(--p);border-radius:12px;padding:4px;margin-bottom:12px}.seg button{flex:1;background:none;min-height:40px;color:var(--m)}.seg button[aria-pressed=true]{background:var(--p2);color:var(--ink)}
+.minis{display:flex;gap:8px;overflow-x:auto;padding:4px 2px 12px}.minis button{flex:none;padding:0;background:none;min-height:0;border-radius:7px;border:2px solid transparent}.minis button[aria-current=true]{border-color:var(--a)}.minis canvas{display:block;width:62px;border-radius:5px}.minis .mais{width:62px;background:var(--p2);font-size:24px;border-radius:7px}
+.ed>h2{font-size:26px;margin-bottom:4px}.ed .sub{color:var(--m);margin:0 0 18px;font-size:15px}
+.bl{border-top:1px solid var(--l);padding-top:18px;margin-top:8px}.bl h3{font-size:18px;margin-bottom:12px}
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:0 14px}.tri{display:grid;grid-template-columns:repeat(3,1fr);gap:0 14px}input[type=color]{padding:4px;cursor:pointer}.lin{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+.ck{display:flex;gap:12px;align-items:flex-start;font-size:15px;color:var(--ink);padding:7px 0;margin:0}.ck input{width:22px;height:22px;min-height:0;flex:none;margin:1px 0 0;accent-color:var(--a)}.ck span{margin:0;font-size:15px}
+.acoes{position:fixed;inset:auto 0 0;background:#1c1b19f5;border-top:1px solid var(--l);padding:10px max(16px,2.5vw);display:flex;gap:8px;justify-content:flex-end;z-index:5}.acoes small{margin-right:auto;align-self:center;color:var(--m);font-size:14px}
+.mud{background:var(--p);border-radius:14px;padding:16px;margin:0 0 20px}
+.vaz{max-width:560px;padding:8vh 0}.vaz h2{font-size:34px;margin-bottom:12px}.vaz p{color:var(--m)}
+.forma{max-width:820px}.forma h2,.pg h2{font-size:32px;margin-bottom:8px}.forma>p,.pg>p{color:var(--m);margin:0 0 22px;max-width:62ch}
+.tipos{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:20px}.tipos button{text-align:left;padding:14px;font-weight:400;font-size:14px;color:var(--m);line-height:1.35;border:2px solid transparent}.tipos b{display:block;color:var(--ink);font:600 17px "Space Grotesk";margin-bottom:3px}.tipos [aria-pressed=true]{border-color:var(--a)}
+.grade{display:grid;grid-template-columns:repeat(3,1fr);gap:3px;max-width:560px}.grade button{padding:0;border-radius:0;aspect-ratio:3/4;overflow:hidden;background:var(--p)}.grade canvas{width:100%;height:100%;object-fit:cover;display:block}
+#salvas{position:fixed;inset:0;background:#000d;overflow:auto;padding:20px 16px 60px;z-index:9;display:none}#salvas img{display:block;max-width:min(420px,100%);margin:14px auto;border-radius:8px}#salvas p{text-align:center}
+.st{font-size:15px;color:var(--m);min-height:24px;margin:0 0 10px}.st.err{color:var(--err)}
+@media(max-width:1100px){.mesa{grid-template-columns:minmax(0,340px) minmax(0,1fr)}.fila{grid-column:1/-1;display:flex;gap:6px;overflow-x:auto;padding-bottom:4px}.fila h3{display:none}.it{flex:0 0 220px}.it i{display:inline}}
+@media(max-width:680px){.mesa{display:block}.fila{margin-bottom:18px}.prev{max-width:420px;margin:0 auto 24px}.tipos{grid-template-columns:1fr 1fr}.acoes{justify-content:stretch}.acoes button{flex:1;padding:8px}.acoes small{display:none}header h1{width:100%}}
+</style>
+</head>
+<body>
+<header><h1 id="nome">Mesa de criativos</h1><nav role="tablist" id="nav"></nav></header>
+<div id="aviso" role="status"></div>
+<main id="app"><p class="st">Abrindo a mesa…</p></main>
+<div id="salvas"></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+<script>
+{
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const C={};
+const ESTADOS={aprovar:'Para aprovar',ajuste:'Com o Criativo',ideia:'Rascunhos',aprovado:'Aprovados',publicado:'Publicados'};
+const FORM={carrossel:['Carrossel que ensina','Para salvar e mandar a alguém'],servico:['Serviço com preço','Para levar à agenda'],frase:['Frase','Um cartão, uma ideia'],resultado:['Resultado com foto','Antes e depois de um corte'],horarios:['Story de horários','Os livres de amanhã'],reel:['Capa e roteiro de reel','Cenas para você gravar']};
+const TIPOS={capa:'Capa',texto:'Texto',lista:'Lista ou tabela',frase:'Frase',foto:'Foto',horarios:'Horários',fim:'Chamada final'};
+const PADRAO={nome:'',sigla:'',sobre:'barbearia de bairro',arroba:'@minhabarbearia',link:'',sistema:'sistema de agenda',assinatura:'',servicos:'',voz:'Frases curtas, falando com "você". Começa por uma cena do dia a dia do cliente.',regras:'',muse:false,criativo:true,fundo:'#151514',texto:'#f3efe6',cor:'#e3a355'};
+const hex=(v,p)=>/^#[0-9a-f]{6}$/i.test(v||'')?v:p,rgb=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16)),mistura=(a,b,t)=>'#'+rgb(a).map((x,i)=>Math.round(x+(rgb(b)[i]-x)*t).toString(16).padStart(2,'0')).join(''),claro=h=>{const[r,g,b]=rgb(h);return r*.3+g*.59+b*.11>140};
+function cores(){C.bg=hex(marca.fundo,PADRAO.fundo);C.ink=hex(marca.texto,PADRAO.texto);C.a=hex(marca.cor,PADRAO.cor);C.m=mistura(C.ink,C.bg,.24);C.f=mistura(C.ink,C.bg,.45);C.l=mistura(C.bg,C.ink,.18);C.sa=claro(C.a)?'#1a1208':'#ffffff';const r=document.documentElement.style;r.setProperty('--a',C.a);r.setProperty('--sa',C.sa);$('#nome').textContent=marca.nome?'Mesa · '+marca.nome:'Mesa de criativos'}
+let pecas=new Map,marca={...PADRAO},aba='posts',sel=null,iS=0,vista='feed',db=null,amostra=null,baixar=null,ativos=null,pronto=false,mudando=false,ocup='',recado='';
+const sujos=new Map,voando=new Set,fotos=new Map;
+const hoje=()=>{const d=new Date;return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+const dia=s=>{if(!/^\d{4}-\d\d-\d\d$/.test(s||''))return'sem data';const[y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d).toLocaleDateString('pt-BR',{weekday:'short',day:'numeric',month:'short'}).replace(/\./g,'')};
+const alto=p=>p.formato==='horarios'||p.formato==='reel';
+const novo=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+const clone=o=>JSON.parse(JSON.stringify(o));
+const ord=()=>[...pecas.values()].sort((a,b)=>(a.dia||'9').localeCompare(b.dia||'9')||a.id.localeCompare(b.id));
+const atual=()=>pecas.get(sel);
+
+/* ---------- salvar ---------- */
+const local={ler(){try{return JSON.parse(localStorage.getItem('mesa-criativos')||'{}')}catch{return{}}},por(){try{localStorage.setItem('mesa-criativos',JSON.stringify({pecas:[...pecas.values()],marca}))}catch{}}};
+function salva(id,ja){clearTimeout(sujos.get(id));sujos.set(id,setTimeout(()=>manda(id),ja?0:700))}
+async function manda(id){
+  if(!db){sujos.delete(id);local.por();return}
+  if(voando.has(id)){salva(id);return}
+  sujos.delete(id);voando.add(id);
+  try{const d=id==='marca'?db.doc('config/marca'):db.doc('pecas/'+id);
+    if(id==='marca')await d.set(marca);else if(pecas.has(id))await d.set(clone(pecas.get(id)));else await d.delete();
+    if(avisoDe==='salvar')avisa('')}
+  catch(e){avisa('Não consegui salvar a última mudança. Você precisa de permissão de edição nesta página; confira também a internet.','salvar')}
+  voando.delete(id)}
+let avisoDe='';const avisa=(t,de='')=>{avisoDe=de;$('#aviso').textContent=t};
+
+/* ---------- desenho dos cartões ---------- */
+function pedacos(s){const o=[];let on=false,junta=false;for(const ch of String(s||'')){if(ch==='*')on=!on;else if(ch==='\n'){o.push({nl:1});junta=false}else if(/\s/.test(ch))junta=false;else if(junta){const u=o.at(-1).partes,f=u.at(-1);if(f.on===on)f.w+=ch;else u.push({w:ch,on})}else{o.push({partes:[{w:ch,on}]});junta=true}}return o}
+function linhas(c,s,larg){const ls=[[]];let x=0;const esp=c.measureText(' ').width;for(const p of pedacos(s)){if(p.nl){ls.push([]);x=0;continue}const ws=p.partes.map(q=>c.measureText(q.w).width),w=ws.reduce((a,b)=>a+b,0);if(x&&x+w>larg){ls.push([]);x=0}p.partes.forEach((q,i)=>{ls.at(-1).push({...q,x});x+=ws[i]});x+=esp}return ls}
+function bloco(c,s,x,y,larg,tam,fonte,cor,ent=1.12,pintar=true){if(!String(s||'').trim())return 0;c.font=fonte.replace('#',tam);const ls=linhas(c,s,larg);if(pintar)ls.forEach((l,i)=>l.forEach(p=>{c.fillStyle=p.on?C.a:cor;c.fillText(p.w,x+p.x,y+tam*.82+i*tam*ent)}));return ls.length*tam*ent}
+const T='600 #px "Space Grotesk"',B='400 #px Inter',BM='500 #px Inter';
+function imagem(url,depois){if(!url)return null;const f=fotos.get(url);if(f)return f.ok?f.im:null;const r={ok:false,im:new Image};fotos.set(url,r);r.im.onload=()=>{r.ok=true;depois?.()};r.im.onerror=()=>{r.erro=true};
+  if(/^data:|^blob:/.test(url))r.im.src=url;else if(/^\/_blob\/[\w-]+$/.test(url))fetch(url).then(x=>x.ok?x.blob():Promise.reject()).then(b=>r.im.src=URL.createObjectURL(b)).catch(()=>r.im.src=url);return null}
+function desenha(cv,p,i,esc1=1,forma){
+  const st=(forma||(alto(p)?'st':'fd'))==='st',W=1080,H=st?1920:1350,s=p.slides[i]||{t:'texto'},c=cv.getContext('2d'),mg=96;
+  cv.width=W*esc1;cv.height=H*esc1;c.scale(esc1,esc1);c.textBaseline='alphabetic';c.fillStyle=C.bg;c.fillRect(0,0,W,H);
+  const topo=st?290:118,pe=st?H-400:H-118,n=p.slides.length,larg=W-mg*2;
+  const foto=s.foto||fotoLocal.get(p.id+':'+i);
+  if(s.t==='foto'||foto){const im=imagem(foto,pinta);
+    if(im){const z=(s.zoom||100)/100,k=Math.max(W/im.width,H/im.height)*z,w=im.width*k,h=im.height*k;c.drawImage(im,(W-w)/2,(H-h)*((s.py??50)/100),w,h);const g=c.createLinearGradient(0,H*.45,0,H);g.addColorStop(0,C.bg+'00');g.addColorStop(1,C.bg+'f2');c.fillStyle=g;c.fillRect(0,H*.45,W,H*.55);const g2=c.createLinearGradient(0,0,0,H*.22);g2.addColorStop(0,C.bg+'b0');g2.addColorStop(1,C.bg+'00');c.fillStyle=g2;c.fillRect(0,0,W,H*.22)}
+    else if(s.t==='foto'){c.fillStyle=mistura(C.bg,C.ink,.05);c.fillRect(0,0,W,H);c.strokeStyle=C.l;c.lineWidth=4;c.setLineDash([22,18]);c.strokeRect(mg,topo+70,larg,pe-topo-330);c.setLineDash([]);c.textAlign='center';c.fillStyle=C.m;c.font='500 44px Inter';c.fillText('Falta a foto',W/2,(topo+pe)/2-110);c.textAlign='left'}}
+  c.font='500 27px Inter';c.fillStyle=C.m;c.letterSpacing='3px';c.fillText(String(s.rotulo||'').toUpperCase(),mg,topo);
+  if(!st&&n>1){const t=String(i+1).padStart(2,'0')+' / '+String(n).padStart(2,'0');c.textAlign='right';c.fillText(t,W-mg+3,topo);c.textAlign='left'}c.letterSpacing='0px';
+  c.font='400 27px Inter';c.fillStyle=C.f;
+  if(s.fonte)bloco(c,'Fonte: '+s.fonte,mg,pe-22,larg,27,B,C.f);else c.fillText(marca.arroba,mg,pe);
+  if(!st&&i<n-1&&!s.fonte){c.textAlign='right';c.fillStyle=C.a;c.font='600 29px Inter';c.fillText('Arraste →',W-mg,pe);c.textAlign='left'}
+  const y0=topo+60,y1=pe-70,area=y1-y0;
+  const compoe=(k,pintar,y)=>{const ini=y;
+    if(s.t==='capa'){if(pintar){c.fillStyle=C.a;c.fillRect(mg,y,120,9)}y+=58*k;y+=bloco(c,s.titulo,mg,y,larg,(st?124:118)*k,T,C.ink,1.08,pintar);if(s.texto){y+=34*k;y+=bloco(c,s.texto,mg,y,larg*.94,43*k,B,C.m,1.42,pintar)}}
+    else if(s.t==='frase'){if(pintar){c.fillStyle=C.a;c.font='700 '+190*k+'px "Space Grotesk"';c.fillText('“',mg-8,y+140*k)}y+=118*k;y+=bloco(c,s.titulo,mg,y,larg,(st?112:104)*k,T,C.ink,1.12,pintar);y+=44*k;if(pintar){c.fillStyle=C.a;c.fillRect(mg,y,120,9)}y+=9;if(s.texto){y+=42*k;y+=bloco(c,s.texto,mg,y,larg,42*k,B,C.m,1.42,pintar)}}
+    else if(s.t==='lista'){y+=bloco(c,s.titulo,mg,y,larg,80*k,T,C.ink,1.1,pintar);y+=34*k;for(const ln of String(s.itens||'').split('\n').filter(x=>x.trim())){const q=ln.split('|').map(x=>x.trim());if(pintar){c.fillStyle=C.l;c.fillRect(mg,y,larg,2)}const ult=q.length>1?q.at(-1):'',meio=q.length>2?q.slice(1,-1).join(' · '):'';c.font='600 '+42*k+'px "Space Grotesk"';const wu=ult?c.measureText(ult).width+30:0;let h=26*k;h+=bloco(c,q[0],mg,y+h,larg-wu,42*k,BM,C.ink,1.22,pintar);if(meio)h+=bloco(c,meio,mg,y+h+2,larg-wu,31*k,B,C.f,1.3,pintar);h+=22*k;if(pintar&&ult){c.textAlign='right';c.fillStyle=C.a;c.font='600 '+42*k+'px "Space Grotesk"';c.fillText(ult,W-mg,y+26*k+42*k*.82);c.textAlign='left'}y+=h}if(s.texto){y+=24*k;y+=bloco(c,s.texto,mg,y,larg,33*k,B,C.m,1.4,pintar)}}
+    else if(s.t==='horarios'){y+=bloco(c,s.titulo,mg,y,larg,116*k,T,C.ink,1.08,pintar);if(s.texto){y+=30*k;y+=bloco(c,s.texto,mg,y,larg,42*k,B,C.m,1.4,pintar)}y+=52*k;const hs=String(s.itens||'').split(/[\s,;]+/).filter(Boolean),cw=(larg-48)/3,ch=112*k;hs.forEach((h,j)=>{const x=mg+(j%3)*(cw+24),yy=y+Math.floor(j/3)*(ch+24);if(pintar){c.strokeStyle=C.a;c.lineWidth=3;c.beginPath();c.roundRect(x,yy,cw,ch,16);c.stroke();c.fillStyle=C.ink;c.font='600 '+50*k+'px "Space Grotesk"';c.textAlign='center';c.fillText(h,x+cw/2,yy+ch/2+18*k);c.textAlign='left'}});y+=Math.ceil(hs.length/3)*(ch+24);if(s.chamada){y+=30*k;y+=bloco(c,s.chamada,mg,y,larg,40*k,BM,C.a,1.4,pintar)}}
+    else if(s.t==='fim'){y+=bloco(c,s.titulo,mg,y,larg,108*k,T,C.ink,1.08,pintar);if(s.texto){y+=34*k;y+=bloco(c,s.texto,mg,y,larg*.94,43*k,B,C.m,1.42,pintar)}y+=56*k;const b=s.chamada||'Marque pelo link da bio';c.font='600 '+42*k+'px Inter';const bw=Math.min(larg,c.measureText(b).width+96);if(pintar){c.fillStyle=C.a;c.beginPath();c.roundRect(mg,y,bw,112*k,18);c.fill();c.fillStyle=C.sa;c.fillText(b,mg+48,y+70*k,larg-96)}y+=112*k}
+    else{y+=bloco(c,s.titulo,mg,y,larg,(s.t==='foto'?92:88)*k,T,C.ink,1.1,pintar);if(s.texto){y+=44*k;y+=bloco(c,s.texto,mg,y,larg,46*k,B,s.t==='foto'?C.ink:C.m,1.46,pintar)}}
+    return y-ini};
+  let k=1,h=compoe(1,false,0);while(h>area&&k>.4){k*=.95;h=compoe(k,false,0)}
+  compoe(k,true,s.t==='foto'||foto?y1-h:y0+(area-h)*(s.t==='capa'?.42:.45))}
+const fotoLocal=new Map;
+function pinta(){$$('canvas[data-c]').forEach(cv=>{const p=pecas.get(cv.dataset.c);if(p?.slides?.length)desenha(cv,p,Math.min(+cv.dataset.i,p.slides.length-1),+cv.dataset.e,cv.dataset.f||undefined)})}
+const cv=(p,i,e,f='')=>`<canvas data-c="${esc(p.id)}" data-i="${i}" data-e="${e}" data-f="${f}" role="img" aria-label="${esc((p.slides[i]?.titulo||'').replace(/\*/g,''))}"></canvas>`;
+
+/* ---------- telas ---------- */
+function tela(){
+  cores();
+  $('#nav').innerHTML=[['posts','Posts'],['criar','Criar'],...(marca.criativo===false?[]:[['bot','Criativo']]),['grade','Grade'],['marca','Marca']].map(([k,n])=>`<button role="tab" data-aba="${k}" aria-selected="${aba===k}">${n}</button>`).join('');
+  const a=$('#app');$('.acoes')?.remove();
+  if(aba==='posts')telaPosts(a);else if(aba==='criar')telaCriar(a);else if(aba==='bot')telaBot(a);else if(aba==='grade')telaGrade(a);else telaMarca(a);
+  pinta()}
+function filaHtml(){const l=ord();return Object.entries(ESTADOS).map(([e,n])=>{const g=l.filter(p=>p.estado===e);return g.length?`<h3>${n} (${g.length})</h3>`+g.map(p=>`<button class="it" data-sel="${esc(p.id)}" aria-current="${p.id===sel}">${cv(p,0,.12)}<span><b>${esc(p.titulo)}</b>${dia(p.dia)}<i> · ${esc(n)}</i></span></button>`).join(''):''}).join('')}
+function telaPosts(a){
+  if(!pecas.size){a.innerHTML=`<div class="vaz"><h2>Nenhum post na mesa</h2><p>Escolha o formato, diga o assunto e a mesa monta os cartões no visual da sua marca. Você ajusta o que quiser antes de aprovar.</p><div class="lin"><button class="pri" data-aba="criar">Criar o primeiro post</button>${marca.criativo===false?'':'<button data-aba="bot">Trazer posts do Criativo</button>'}</div></div>`;return}
+  if(!pecas.has(sel)){sel=(ord().find(p=>p.estado==='aprovar')||ord()[0]).id;iS=0}
+  const p=atual();iS=Math.min(iS,p.slides.length-1);
+  a.innerHTML=`<div class="mesa"><div class="fila">${filaHtml()}</div><section class="prev" aria-label="Prévia">${previa(p)}</section><section class="ed" aria-label="Edição">${editor(p)}</section></div>`;
+  barra(p);rola()}
+function previa(p){const st=vista==='story'||alto(p);
+  return `${alto(p)?'':`<div class="seg"><button data-vista="feed" aria-pressed="${!st}">Feed</button><button data-vista="story" aria-pressed="${st}">Story</button></div>`}
+  <div class="tel">${st?'':`<div class="ig"><i>${esc(marca.sigla)}</i>${esc(marca.arroba.replace('@',''))}</div>`}<div class="trilho" id="trilho">${p.slides.map((s,i)=>cv(p,i,.6,st?'st':'fd')).join('')}</div>${p.slides.length>1?`<div class="pts">${p.slides.map((s,i)=>`<i class="${i===iS?'on':''}"></i>`).join('')}</div>`:''}${st?'':`<div class="leg" id="leg"></div>`}</div>`}
+function editor(p){const s=p.slides[iS]||{},x=(k,n,v,area)=>`<label>${n}${area?`<textarea id="s-${k}" data-s="${k}">${esc(v)}</textarea>`:`<input id="s-${k}" data-s="${k}" value="${esc(v)}">`}</label>`;
+  const temFoto=s.foto||fotoLocal.has(p.id+':'+iS);
+  return `<h2>${esc(p.titulo)}</h2><p class="sub">${esc(FORM[p.formato]?.[0]||'Post')} · ${ESTADOS[p.estado]}${p.por?' · feito por '+esc(p.por):''}</p>
+  <p class="st ${recado.startsWith('!')?'err':''}" id="rec" role="status">${esc(recado.replace(/^!/,''))}</p>
+  ${mudando?`<div class="mud"><label>O que você quer mudar?<textarea id="mud" placeholder="Ex.: a capa está fria, começa por uma situação do cliente">${esc(p.comentario||'')}</textarea></label><label class="ck"><input type="checkbox" id="lembrar"><span>Lembrar disso nos próximos posts</span></label><div class="lin" style="margin:10px 0 0">${amostra?`<button class="pri" data-ac="refaz" ${ocup?'disabled':''}>${ocup||'Refazer agora'}</button>`:''}<button data-ac="guarda">${marca.criativo===false?'Só anotar':'Deixar para o Criativo'}</button><button class="lim" data-ac="fecha">Cancelar</button></div></div>`:''}
+  ${p.antes?`<div class="lin"><button data-ac="volta">Voltar à versão anterior</button></div>`:''}
+  <div class="minis">${p.slides.map((s,i)=>`<button data-i="${i}" aria-current="${i===iS}" aria-label="Cartão ${i+1}">${cv(p,i,.14)}</button>`).join('')}${alto(p)||p.slides.length>9?'':`<button class="mais" data-ac="mais" aria-label="Novo cartão">+</button>`}</div>
+  <div class="duo"><label>Tipo do cartão<select id="s-t" data-s="t">${Object.entries(TIPOS).map(([k,n])=>`<option value="${k}" ${s.t===k?'selected':''}>${n}</option>`).join('')}</select></label>${x('rotulo','Etiqueta do alto',s.rotulo)}</div>
+  ${x('titulo','Título (entre *asteriscos* fica âmbar)',s.titulo,1)}${x('texto','Texto',s.texto,1)}
+  ${s.t==='lista'?x('itens','Linhas (nome | detalhe | valor)',s.itens,1):''}${s.t==='horarios'?x('itens','Horários livres',s.itens,1):''}${s.t==='fim'||s.t==='horarios'?x('chamada','Chamada',s.chamada):''}${s.t==='texto'||s.t==='lista'?x('fonte','Fonte (se afirmar algo de saúde ou número)',s.fonte):''}
+  <div class="lin"><button data-ac="foto">${temFoto?'Trocar foto':'Pôr foto'}</button>${temFoto?'<button class="lim" data-ac="tirafoto">Tirar foto</button>':''}${p.slides.length>1?'<button class="lim" data-ac="esq" aria-label="Mover para a esquerda">← Mover</button><button class="lim" data-ac="dir" aria-label="Mover para a direita">Mover →</button><button class="lim" data-ac="apaga">Apagar cartão</button>':''}</div>
+  ${temFoto?`<div class="duo"><label>Altura da foto<input type="range" id="s-py" data-s="py" min="0" max="100" value="${+(s.py??50)}"></label><label>Aproximar<input type="range" id="s-zoom" data-s="zoom" min="100" max="220" value="${+(s.zoom||100)}"></label></div>`:''}
+  <input type="file" id="arq" accept="image/*" hidden>
+  ${p.formato==='reel'?`<div class="bl"><h3>Roteiro do reel</h3><label>Cenas, na ordem de gravar<textarea id="p-roteiro" data-p="roteiro">${esc(p.roteiro)}</textarea></label></div>`:''}
+  <div class="bl"><h3>Legenda e data</h3><label>Legenda<textarea id="p-legenda" data-p="legenda">${esc(p.legenda)}</textarea></label><div class="duo"><label>Nome do post<input id="p-titulo" data-p="titulo" value="${esc(p.titulo)}"></label><label>Dia de postar<input type="date" id="p-dia" data-p="dia" value="${esc(p.dia)}"></label></div></div>
+  ${p.conferir?.length?`<div class="bl"><h3>Confira antes de aprovar</h3>${p.conferir.map((c,i)=>`<label class="ck"><input type="checkbox" id="c-${i}" data-ck="${i}" ${c.ok?'checked':''}><span>${esc(c.t)}</span></label>`).join('')}</div>`:''}
+  <div class="bl lin"><button class="lim" data-ac="copia">Duplicar post</button><button class="lim" data-ac="exclui">${certeza===p.id?'Toque de novo para excluir':'Excluir post'}</button></div>`}
+let certeza='';
+function falta(p){const r=[];const n=(p.conferir||[]).filter(c=>!c.ok).length;if(n)r.push(n===1?'1 item para conferir':n+' itens para conferir');const f=p.slides.filter((s,i)=>s.t==='foto'&&!s.foto&&!fotoLocal.has(p.id+':'+i)).length;if(f)r.push(f===1?'falta 1 foto':'faltam '+f+' fotos');return r.join(' e ')}
+function barra(p){$('.acoes')?.remove();const d=document.createElement('div');d.className='acoes';const f=falta(p);
+  d.innerHTML=p.estado==='aprovado'||p.estado==='publicado'?`<small>${p.estado==='publicado'?'No ar':'Aprovado. Baixe, poste e marque como publicado.'}</small>${marca.muse?'<button data-ac="muse">Copiar pro Muse</button>':'<button data-ac="legenda">Copiar legenda</button>'}<button data-ac="baixa" class="${p.estado==='aprovado'?'pri':''}">Baixar</button>${p.estado==='aprovado'?'<button data-ac="publicado">Já postei</button>':'<button data-ac="reabre">Reabrir</button>'}`
+  :`<small>${f||'Tudo conferido'}</small><button data-ac="baixa">Baixar</button><button data-ac="muda">Mudar</button><button class="pri" data-ac="aprova">Aprovar</button>`;document.body.append(d)}
+function rola(){const t=$('#trilho');if(!t)return;legenda();t.scrollLeft=iS*t.clientWidth;let tt;t.onscroll=()=>{clearTimeout(tt);tt=setTimeout(()=>{const i=Math.round(t.scrollLeft/t.clientWidth);if(i!==iS&&i<atual().slides.length){iS=i;meio()}},140)}}
+function legenda(){const l=$('#leg'),p=atual();if(!l||!p)return;l.textContent='';const b=document.createElement('b');b.textContent=marca.arroba.replace('@','')+' ';l.append(b,p.legenda||'')}
+function meio(){const p=atual();$('.ed').innerHTML=editor(p);$$('.pts i').forEach((e,i)=>e.classList.toggle('on',i===iS));pinta()}
+function fila(){const f=$('.fila');if(f){const x=f.scrollLeft;f.innerHTML=filaHtml();f.scrollLeft=x;pinta()}}
+
+let fm='carrossel';
+const IDEIAS={carrossel:['Pomada, cera ou pó: qual usar','Por que a barba coça no começo','Com que frequência lavar o cabelo'],servico:['Alinhamento dos fios','Hidratação: quanto dura e quanto custa','Corte + barba no mesmo horário'],frase:['Primeira impressão','Cuidar de si sem culpa','Chegar pronto no fim de ano'],resultado:['Corte social com barba','Degradê com cacho','Primeira vez na casa'],horarios:[],reel:['A preparação antes do cliente sentar','Barba com toalha quente','Um corte em 5 cenas']};
+function telaCriar(a){let r={};try{r=JSON.parse(localStorage.getItem('mesa-criativos-novo')||'{}')}catch{}
+  const h=fm==='horarios';
+  a.innerHTML=`<section class="forma"><h2>Criar um post</h2><p>Escolha o formato e diga o assunto. Sai no visual da sua marca, pronto para você mexer.</p><div class="tipos">${Object.entries(FORM).map(([k,[n,d]])=>`<button data-fm="${k}" aria-pressed="${fm===k}"><b>${n}</b>${d}</button>`).join('')}</div>
+  ${h?`<div class="duo"><label>Dia<input id="n-dia" type="date" value="${esc(r.dia||hoje())}"></label><label>Com quem<input id="n-quem" value="${esc(r.quem||'')}"></label></div><label>Horários livres<textarea id="n-hor" placeholder="09:00 10:20 14:00">${esc(r.hor||'')}</textarea></label>`
+  :`<label>Assunto<textarea id="n-tema" placeholder="Ex.: ${esc(IDEIAS[fm][0])}">${esc(r.tema||'')}</textarea></label><div class="lin">${IDEIAS[fm].map(t=>`<button data-ideia="${esc(t)}">${esc(t)}</button>`).join('')}</div><label>Dia de postar<input id="n-dia" type="date" value="${esc(r.dia||hoje())}"></label>`}
+  <p class="st ${recado.startsWith('!')?'err':''}" id="rec" role="status">${esc(recado.replace(/^!/,''))}</p>
+  <div class="lin">${h?'<button class="pri" data-ac="cria-h">Montar o story</button>':`${amostra?`<button class="pri" data-ac="cria" ${ocup?'disabled':''}>${ocup||'Criar com o Claude'}</button>`:''}<button class="${amostra?'':'pri'}" data-ac="cria-b">Começar com o modelo vazio</button>`}</div></section>`}
+function telaBot(a){const l=ord(),m=l.filter(p=>p.estado==='ajuste').length,ok=l.filter(p=>p.estado==='aprovado'||p.estado==='publicado').length;
+  a.innerHTML=`<section class="forma"><h2>Trocar com o Criativo</h2><p>O Criativo é o bot que faz a pauta no OpenBot. Ele não abre esta página: você leva e traz, copiando e colando.</p>
+  <p class="st ${recado.startsWith('!')?'err':''}" id="rec" role="status">${esc(recado.replace(/^!/,''))}</p>
+  <div class="bl"><h3>Trazer os posts dele</h3><label>Copie o bloco que ele mandou e cole aqui<textarea id="b-cola" placeholder="Cole aqui"></textarea></label><button class="pri" data-ac="cola">Pôr na Mesa</button></div>
+  <div class="bl" style="margin-top:26px"><h3>Levar as suas respostas</h3><p class="st">${l.length?`${ok} ${ok===1?'aprovado':'aprovados'} e ${m} com mudança pedida.`:'Ainda não há posts.'} Copie e cole na conversa com o Criativo.</p><button data-ac="respostas" ${l.length?'':'disabled'}>Copiar respostas</button></div></section>`}
+function achaJson(t){for(let i=0;i<t.length;i++){if(t[i]!=='['&&t[i]!=='{')continue;let d=0,str=false;for(let j=i;j<t.length;j++){const c=t[j];if(str){if(c==='\\')j++;else if(c==='"')str=false;continue}if(c==='"')str=true;else if(c==='['||c==='{')d++;else if(c===']'||c==='}'){if(!--d){try{const v=JSON.parse(t.slice(i,j+1));const l=Array.isArray(v)?v:Array.isArray(v.posts)?v.posts:[v];if(l.some(x=>Array.isArray(x?.slides)))return l}catch{}break}}}}return null}
+function telaGrade(a){const l=ord().filter(p=>!['horarios'].includes(p.formato)).reverse();const tf=l.slice(0,9).filter(p=>p.slides[0]?.t==='foto'||p.slides[0]?.foto).length;
+  a.innerHTML=`<section class="pg"><h2>Como a grade vai ficar</h2><p>${l.length?`Do mais novo para o mais antigo, só com o que está na mesa. ${tf} ${tf===1?'tem':'têm'} foto entre os ${Math.min(9,l.length)} primeiros. Se a grade ficar toda preta, troque uma capa por foto.`:'Os posts aparecem aqui quando entrarem na mesa.'}</p><div class="grade">${l.map(p=>`<button data-sel="${esc(p.id)}" aria-label="${esc(p.titulo)}">${cv(p,0,.35)}</button>`).join('')}</div></section>`}
+function telaMarca(a){const f=(k,n,ar)=>`<label>${n}${ar?`<textarea id="m-${k}" data-m="${k}">${esc(marca[k])}</textarea>`:`<input id="m-${k}" data-m="${k}" value="${esc(marca[k])}">`}</label>`;
+  const cor=(k,n)=>`<label>${n}<input type="color" id="m-${k}" data-m="${k}" value="${esc(hex(marca[k],PADRAO[k]))}"></label>`;
+  a.innerHTML=`<section class="forma"><h2>Minha marca</h2><p>O Claude lê isto antes de criar qualquer post aqui na Mesa. Mudou um preço no sistema, mude aqui também.</p><div class="duo">${f('nome','Nome')}${f('arroba','Perfil')}</div>${f('sobre','O que é, em uma frase')}${f('servicos','Serviços (nome | duração | preço)',1)}${f('voz','Jeito de falar',1)}${f('regras','O que aprendi com as suas mudanças (uma regra por linha)',1)}${f('assinatura','Assinatura da legenda')}<div class="duo">${f('link','Link de agendamento')}${f('sigla','Sigla do perfil (até 5 letras)')}</div><div class="tri">${cor('fundo','Fundo')}${cor('texto','Letra')}${cor('cor','Destaque')}</div><label class="ck"><input type="checkbox" id="m-muse" data-m="muse" ${marca.muse?'checked':''}><span>Uso o Muse, da Meta, para publicar (troca "Copiar legenda" por "Copiar pro Muse")</span></label><label class="ck"><input type="checkbox" id="m-criativo" data-m="criativo" ${marca.criativo===false?'':'checked'}><span>Uso o bot Criativo no OpenBot (mostra a aba Criativo)</span></label></section>`}
+
+/* ---------- Claude ---------- */
+const FORMATO=`Responda só com JSON: {"titulo":"nome curto do post","legenda":"...","roteiro":"só para reel","conferir":["o que o dono precisa confirmar"],"slides":[{"t":"capa|texto|lista|frase|foto|fim","rotulo":"1 a 3 palavras","titulo":"use *asteriscos* em 1 trecho para destacar","texto":"","itens":"só na lista: linhas nome | detalhe | valor","fonte":"","chamada":"só no fim"}]}`;
+const base=()=>`Você cria posts de Instagram para ${marca.nome||'a barbearia'}: ${marca.sobre}. Escreva em português do Brasil.
+Jeito de falar: ${marca.voz}
+Serviços (preço a partir de): ${marca.servicos.replace(/\n/g,'; ')}
+Agendamento: pelo link da bio.
+Regras aprendidas com o dono: ${marca.regras||'nenhuma ainda'}
+Regras fixas: capa com até 8 palavras; uma ideia por cartão; texto do cartão com até 35 palavras; nunca prometa resultado; preço e duração só da tabela; afirmação de saúde ou número só com fonte real no campo "fonte", e sem certeza da fonte tire a afirmação; não invente como um serviço é feito, quanto dura o efeito nem produto usado: ponha a dúvida em "conferir". Uma chamada só. A legenda tem de 2 a 5 linhas curtas e termina com: ${marca.assinatura}`;
+const PEDE={carrossel:'Carrossel de 5 a 7 cartões: capa, de 3 a 5 de texto ou lista, e fim.',servico:'Carrossel de 4 a 5 cartões sobre um serviço: capa com a situação do cliente, o que é, lista com preço e duração, e fim com chamada para marcar.',frase:'Um cartão só, do tipo frase.',resultado:'Três cartões: foto (antes), foto (depois) e fim. Título curto nas fotos.',reel:'Um cartão do tipo capa (a capa do reel) e o roteiro com 4 a 6 cenas numeradas: o que filmar, quantos segundos e o texto na tela.'};
+function limpa(j,formato){const tx=(v,n)=>String(v??'').slice(0,n);let sl=(Array.isArray(j?.slides)?j.slides:[]).slice(0,10).map(s=>({t:TIPOS[s?.t]?s.t:'texto',rotulo:tx(s.rotulo,40),titulo:tx(s.titulo,240),texto:tx(s.texto,600),itens:tx(s.itens,900),fonte:tx(s.fonte,160),chamada:tx(s.chamada,80)}));if(!sl.length)throw Error('vazio');if(formato==='frase'||formato==='reel')sl=sl.slice(0,1);return{titulo:tx(j.titulo,80)||'Post novo',legenda:tx(j.legenda,2200),roteiro:tx(j.roteiro,3000),slides:sl,conferir:(Array.isArray(j.conferir)?j.conferir:[]).slice(0,6).map(t=>({t:tx(typeof t==='string'?t:t?.t,200),ok:false})).filter(c=>c.t)}}
+const erroIa=e=>e?.code==='not_granted'?'!Sem a permissão para usar o Claude, siga pelo modelo vazio.':e?.code==='rate_limited'?'!O limite do Claude foi atingido. Tente de novo daqui a pouco.':'!O Claude não conseguiu montar desta vez. Tente de novo com mais detalhe.';
+async function opcoes(f){const o={cache:false};if(f==='carrossel')try{if((await amostra.limits())?.webSearch)o.webSearch=true}catch{}return o}
+async function cria(){const tema=$('#n-tema').value.trim(),d=$('#n-dia').value;if(!tema){recado='!Diga o assunto do post.';tela();$('#n-tema').focus();return}
+  ocup='Criando…';recado='';tela();const f=fm;
+  try{const j=limpa(await amostra.json(base()+`\n\nFormato: ${PEDE[f]}\nAssunto: ${tema}\n\n${FORMATO}`,await opcoes(f)),f);
+    if(f==='resultado')j.conferir.push({t:'O cliente da foto autorizou o uso da imagem',ok:false});
+    entra({...j,formato:f,dia:d,por:'Claude'});try{localStorage.removeItem('mesa-criativos-novo')}catch{}}
+  catch(e){recado=erroIa(e)}ocup='';tela()}
+function entra(p){const id=novo();pecas.set(id,{id,estado:'aprovar',criado:new Date().toISOString(),conferir:[],roteiro:'',...p});sel=id;iS=0;aba='posts';recado='';salva(id,1)}
+async function refaz(){const p=atual(),t=$('#mud').value.trim();if(!t){$('#mud').focus();return}lembra(t);p.comentario=t;ocup='Refazendo…';meio();
+  try{const j=limpa(await amostra.json(base()+`\n\nFormato: ${PEDE[p.formato]||PEDE.carrossel}\nEste é o post atual: ${JSON.stringify({titulo:p.titulo,legenda:p.legenda,roteiro:p.roteiro,slides:p.slides.map(({foto,py,zoom,...s})=>s)})}\nO dono pediu esta mudança: ${t}\nMude só o que o pedido exige e mantenha o resto igual.\n\n${FORMATO}`,{cache:false}),p.formato);
+    p.antes=JSON.stringify({titulo:p.titulo,legenda:p.legenda,roteiro:p.roteiro,slides:p.slides,conferir:p.conferir||[]});
+    j.slides.forEach((s,i)=>{const v=p.slides[i];if(v?.foto&&(s.t==='foto'||v.t===s.t))Object.assign(s,{foto:v.foto,py:v.py??50,zoom:v.zoom||100})});
+    const jaOk=p.conferir||[];j.conferir=[...jaOk,...j.conferir.filter(c=>!jaOk.some(o=>o.t===c.t))].slice(0,8);
+    Object.assign(p,j,{estado:'aprovar',comentario:''});iS=0;mudando=false;recado='Refeito. Veja os cartões e aprove.';salva(p.id,1)}
+  catch(e){recado=erroIa(e)}ocup='';tela()}
+function lembra(t){if($('#lembrar')?.checked){marca.regras=(marca.regras?marca.regras+'\n':'')+t.replace(/\n/g,' ');salva('marca',1)}}
+
+/* ---------- foto e saída ---------- */
+async function poeFoto(f){const p=atual(),i=iS,s=p.slides[i];recado='Preparando a foto…';$('#rec').textContent=recado;
+  try{const bm=await createImageBitmap(f),k=Math.min(1,1920/Math.max(bm.width,bm.height)),c=document.createElement('canvas');c.width=bm.width*k;c.height=bm.height*k;c.getContext('2d').drawImage(bm,0,0,c.width,c.height);const b=await new Promise(r=>c.toBlob(r,'image/jpeg',.9));
+    if(ativos){const r=await ativos.upload(b);s.foto='/_blob/'+r.id;recado=''}else{fotoLocal.set(p.id+':'+i,URL.createObjectURL(b));recado='A foto vale só enquanto esta página estiver aberta. Baixe o post antes de fechar.'}
+    s.py=50;s.zoom=100;if(!(p.conferir||=[]).some(c=>/autoriz/i.test(c.t)))p.conferir.push({t:'Quem aparece na foto autorizou o uso da imagem',ok:false});salva(p.id,1)}
+  catch(e){recado='!Não consegui abrir essa foto. Use JPG ou PNG.'}tela()}
+async function pngs(p){await Promise.all(['600 50px "Space Grotesk"','700 50px "Space Grotesk"','400 30px Inter','500 30px Inter','600 30px Inter'].map(f=>document.fonts.load(f)));const st=vista==='story'||alto(p),o=[];for(let i=0;i<p.slides.length;i++){const c=document.createElement('canvas');desenha(c,p,i,1,st?'st':'fd');o.push({n:`${String(i+1).padStart(2,'0')}.png`,b:await new Promise((r,x)=>c.toBlob(b=>b?r(b):x(Error()),'image/png'))})}return o}
+async function baixa(){const p=atual(),nome=(p.dia||hoje())+'-'+p.titulo.normalize('NFD').replace(/[^\w ]/g,'').trim().toLowerCase().replace(/\s+/g,'-').slice(0,40);diz('Gerando as imagens…');
+  try{const l=await pngs(p),cel=matchMedia('(pointer:coarse)').matches;
+    if(!baixar||cel)return mostra(l);
+    if(l.length===1)await baixar.save({filename:nome+'.png',data:l[0].b});
+    else{const z=new JSZip;l.forEach(x=>z.file(x.n,x.b));z.file('legenda.txt',p.legenda||'');await baixar.save({filename:nome+'.zip',data:await z.generateAsync({type:'blob'})})}diz('Arquivo pronto.')}
+  catch(e){diz(e?.code?'O download foi cancelado.':'!Não consegui gerar as imagens.')}}
+function mostra(l){const o=$('#salvas');o.innerHTML='<p>Segure cada imagem para salvar no celular.</p><p><button class="pri" data-ac="fechasalvas">Voltar à mesa</button></p>';l.forEach(x=>{const im=new Image;im.alt='Cartão '+x.n;im.src=URL.createObjectURL(x.b);o.append(im)});o.style.display='block';diz('')}
+const diz=t=>{recado=t;const r=$('#rec');if(r){r.textContent=t.replace(/^!/,'');r.classList.toggle('err',t.startsWith('!'))}};
+
+/* ---------- cliques ---------- */
+const AC={
+ muda(){mudando=true;meio();$('#mud').focus();$('#mud').scrollIntoView({block:'center'})},fecha(){mudando=false;meio()},refaz,
+ guarda(){const p=atual(),t=$('#mud').value.trim();if(!t)return $('#mud').focus();lembra(t);p.comentario=t;p.estado='ajuste';mudando=false;recado=marca.criativo===false?'Anotado.':'Anotado. Na aba Criativo, copie as respostas e cole na conversa com ele.';salva(p.id,1);tela()},
+ volta(){const p=atual();Object.assign(p,JSON.parse(p.antes));p.antes='';iS=0;recado='Voltei à versão anterior.';salva(p.id,1);tela()},
+ aprova(){const p=atual(),f=falta(p);if(f){diz('!Antes de aprovar: '+f+'.');($('.ck input:not(:checked)')||$('#rec')).scrollIntoView({block:'center'});return}p.estado='aprovado';p.aprovadoEm=new Date().toISOString();recado='Aprovado. Agora é baixar e postar.';salva(p.id,1);tela()},
+ publicado(){const p=atual();p.estado='publicado';p.publicadoEm=new Date().toISOString();recado='Marcado como publicado.';salva(p.id,1);tela()},
+ reabre(){const p=atual();p.estado='aprovar';recado='';salva(p.id,1);tela()},baixa,
+ async legenda(){try{await navigator.clipboard.writeText(atual().legenda||'');diz('Legenda copiada.')}catch{diz('!Não consegui copiar. Selecione o texto da legenda.');$('#p-legenda').select()}},
+ cola(){const l=achaJson($('#b-cola').value);if(!l){recado='!Não achei posts nesse texto. Copie o bloco inteiro que o Criativo mandou, do começo ao fim.';const v=$('#b-cola').value;tela();$('#b-cola').value=v;return}
+  let n=0,f=0,k=0,primeiro=null;for(const x of l){let j;try{j=limpa(x,FORM[x.formato]?x.formato:'carrossel')}catch{continue}const id=/^[a-z0-9][a-z0-9-]{0,80}$/.test(x.id||'')?x.id:novo(),v=pecas.get(id);
+   if(v&&(v.estado==='aprovado'||v.estado==='publicado')){k++;continue}
+   if(v)j.slides.forEach((s,i)=>{const a=v.slides[i];if(a?.foto)Object.assign(s,{foto:a.foto,py:a.py??50,zoom:a.zoom||100})});
+   pecas.set(id,{id,criado:v?.criado||new Date().toISOString(),...j,formato:FORM[x.formato]?x.formato:'carrossel',dia:/^\d{4}-\d\d-\d\d$/.test(x.dia||'')?x.dia:'',por:'Criativo',estado:'aprovar',comentario:'',conferir:j.conferir.map(c=>({...c,ok:!!v?.conferir?.find(o=>o.t===c.t)?.ok})),antes:v?JSON.stringify({titulo:v.titulo,legenda:v.legenda,roteiro:v.roteiro||'',slides:v.slides,conferir:v.conferir||[]}):''});
+   v?f++:n++;primeiro??=id;salva(id,1)}
+  if(!primeiro){recado=k?'Esses posts já estavam aprovados. Não mudei nada.':'!Não consegui ler esses posts. Peça ao Criativo para mandar de novo.';tela();return}
+  sel=primeiro;iS=0;aba='posts';recado=[n&&n+(n===1?' post novo':' posts novos'),f&&f+(f===1?' refeito':' refeitos'),k&&k+(k===1?' já aprovado, sem mudança':' já aprovados, sem mudança')].filter(Boolean).join(', ')+'.';tela()},
+ async respostas(){const l=ord(),n={aprovar:'esperando',ajuste:'MUDAR',ideia:'rascunho',aprovado:'aprovado',publicado:'publicado'},m=l.filter(p=>p.estado==='ajuste');
+  const t=`RESPOSTAS DA MESA, ${new Date().toLocaleString('pt-BR',{dateStyle:'short',timeStyle:'short'})}\n\n`+l.map(p=>`[${n[p.estado]}] ${p.titulo} (${p.id}), ${dia(p.dia)}${p.estado==='ajuste'?`\n   Pedido: ${p.comentario}`:''}`).join('\n')+(marca.regras?`\n\nREGRAS QUE EU ENSINEI:\n${marca.regras}`:'')+(m.length?`\n\nCOMO ESTÃO HOJE OS POSTS PARA MUDAR:\n${JSON.stringify(m.map(({id,titulo,formato,dia,legenda,roteiro,slides,conferir})=>({id,titulo,formato,dia,legenda,roteiro,conferir,slides:slides.map(({foto,py,zoom,...s})=>s)})))}`:'');
+  try{await navigator.clipboard.writeText(t);diz('Respostas copiadas. Cole na conversa com o Criativo.')}catch{diz('!Não consegui copiar. Tente de novo.')}},
+ async muse(){const p=atual(),n=p.slides.length,o=p.formato==='horarios'?'o story':p.formato==='reel'?'o reel':n>1?'o carrossel':'o post',a=p.formato==='reel'?'O vídeo e a capa vão em anexo.':n>1?`As ${n} imagens vão em anexo, nesta ordem.`:'A imagem vai em anexo.';try{await navigator.clipboard.writeText(`Publique ${o} "${p.titulo}" no Instagram ${marca.arroba}, ${p.dia===hoje()?'hoje':dia(p.dia)}. ${a}${p.legenda?`\n\nLegenda, sem mudar nada:\n\n${p.legenda}`:''}\n\nAntes de publicar, me mostre como vai ficar e espere o meu ok. Se não conseguir publicar nessa conta, diga o que falta e não tente de outro jeito.`);diz('Recado copiado. Baixe as imagens, cole no Muse e anexe.')}catch{diz('!Não consegui copiar. Use o texto da legenda.')}},
+ mais(){const p=atual();p.slides.splice(iS+1,0,{t:'texto',rotulo:p.slides[iS].rotulo||'',titulo:'Novo cartão',texto:''});moveFotos(p.id,i=>i>iS?i+1:i);iS++;salva(p.id,1);tela()},
+ apaga(){const p=atual(),k=iS;p.slides.splice(k,1);fotoLocal.delete(p.id+':'+k);moveFotos(p.id,i=>i>k?i-1:i);iS=Math.max(0,k-1);salva(p.id,1);tela()},
+ esq(){troca(-1)},dir(){troca(1)},foto(){$('#arq').click()},tirafoto(){const p=atual();p.slides[iS].foto='';fotoLocal.delete(p.id+':'+iS);salva(p.id,1);tela()},
+ copia(){const p=clone(atual());delete p.id;p.titulo+=' (cópia)';p.estado='ideia';p.antes='';entra({...p,estado:'ideia'});tela()},
+ exclui(){const p=atual();if(certeza!==p.id){certeza=p.id;meio();return}certeza='';pecas.delete(p.id);sel=null;salva(p.id,1);recado='';tela()},
+ cria,'cria-b'(){const tema=$('#n-tema').value.trim()||FORM[fm][0],d=$('#n-dia').value,t=tema.slice(0,80),fim={t:'fim',rotulo:'Agenda',titulo:'Seu horário está *a um toque*.',texto:'',chamada:'Marque pelo link da bio'};const M={carrossel:[{t:'capa',rotulo:'Cuidado',titulo:t,texto:''},{t:'texto',rotulo:'Cuidado',titulo:'Por que acontece',texto:''},{t:'texto',rotulo:'Cuidado',titulo:'O que fazer',texto:''},fim],servico:[{t:'capa',rotulo:'Serviço',titulo:t,texto:''},{t:'lista',rotulo:'Serviço',titulo:'Quanto custa',itens:marca.servicos.split('\n').slice(0,3).join('\n')},fim],frase:[{t:'frase',rotulo:'Frase do dia',titulo:t,texto:''}],resultado:[{t:'foto',rotulo:'Antes',titulo:'Antes'},{t:'foto',rotulo:'Depois',titulo:'Depois'},fim],reel:[{t:'capa',rotulo:'Reel',titulo:t,texto:''}]};entra({titulo:t,formato:fm,dia:d,legenda:'\n\n'+marca.assinatura,slides:M[fm],roteiro:fm==='reel'?'1. ':'',estado:'ideia'});tela()},
+ 'cria-h'(){const h=$('#n-hor').value.trim(),d=$('#n-dia').value,q=$('#n-quem').value.trim();if(!h){recado='!Cole os horários livres do sistema.';tela();return}const[y,m,dd]=(d||hoje()).split('-').map(Number),w=new Date(y,m-1,dd).toLocaleDateString('pt-BR',{weekday:'long'}).split('-')[0],W=w[0].toUpperCase()+w.slice(1);entra({titulo:`Horários de ${w}`,formato:'horarios',dia:d,legenda:'',slides:[{t:'horarios',rotulo:`${dd}/${String(m).padStart(2,'0')}`,titulo:`${W} ainda tem *horário*.`,texto:q?'Com '+q+'.':'',itens:h,chamada:'Marque pelo link da bio'}],conferir:[{t:'Horários conferidos agora no '+marca.sistema,ok:false}]});tela()},
+ fechasalvas(){$('#salvas').style.display='none';$('#salvas').innerHTML=''}};
+function moveFotos(id,f){const n=new Map;for(const[k,v]of fotoLocal){const[a,i]=k.split(':');n.set(a===id?a+':'+f(+i):k,v)}fotoLocal.clear();n.forEach((v,k)=>fotoLocal.set(k,v))}
+function troca(d){const p=atual(),a=iS,b=a+d;if(b<0||b>=p.slides.length)return;[p.slides[a],p.slides[b]]=[p.slides[b],p.slides[a]];moveFotos(p.id,i=>i===a?b:i===b?a:i);iS=b;salva(p.id,1);tela()}
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.disabled)return;const d=b.dataset;
+  if(d.ac!=='exclui')certeza='';
+  if(d.aba){aba=d.aba;recado='';mudando=false;tela();scrollTo(0,0)}else if(d.sel){sel=d.sel;iS=0;aba='posts';mudando=false;recado='';tela()}
+  else if(d.vista){vista=d.vista;tela()}else if(d.i!==undefined){iS=+d.i;meio();const t=$('#trilho');t.scrollTo({left:iS*t.clientWidth,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})}
+  else if(d.fm){fm=d.fm;recado='';tela()}else if(d.ideia){$('#n-tema').value=d.ideia;guardaNovo()}else if(d.ac)AC[d.ac]?.()});
+function guardaNovo(){try{localStorage.setItem('mesa-criativos-novo',JSON.stringify({tema:$('#n-tema')?.value,dia:$('#n-dia')?.value,quem:$('#n-quem')?.value,hor:$('#n-hor')?.value}))}catch{}}
+let tf;
+document.addEventListener('input',e=>{const t=e.target,d=t.dataset,p=atual();
+  if(/^n-/.test(t.id))return guardaNovo();
+  if(d.m){marca[d.m]=t.type==='checkbox'?t.checked:t.value;cores();if(d.m==='criativo')tela();salva('marca');return}
+  if(!p)return;
+  if(d.s){p.slides[iS][d.s]=/range/.test(t.type)?+t.value:t.value;reabreSeAprovado(p);salva(p.id);if(d.s==='t')meio();else{cancelAnimationFrame(tf);tf=requestAnimationFrame(pinta)}}
+  else if(d.p){p[d.p]=t.value;reabreSeAprovado(p);salva(p.id);if(d.p==='legenda')legenda();else if(d.p==='titulo'||d.p==='dia')fila()}
+  else if(d.ck!==undefined){p.conferir[+d.ck].ok=t.checked;salva(p.id,1);barra(p)}});
+function reabreSeAprovado(p){if(p.estado==='aprovado'){p.estado='aprovar';diz('Você mudou um post aprovado: aprove de novo antes de postar.');barra(p);fila()}}
+document.addEventListener('change',e=>{if(e.target.id==='arq'&&e.target.files[0])poeFoto(e.target.files[0])});
+document.addEventListener('keydown',e=>{if(aba!=='posts'||/INPUT|TEXTAREA|SELECT/.test(e.target.tagName)||!atual())return;const n=e.key==='ArrowRight'?1:e.key==='ArrowLeft'?-1:0;if(n&&atual().slides[iS+n]){iS+=n;meio();$('#trilho').scrollTo({left:iS*$('#trilho').clientWidth})}});
+
+/* ---------- começo ---------- */
+const hot=self.claude?.hot;hot?.snapshot?.(()=>({aba,sel,iS,fm}));
+hot?.ready?.(d=>{if(d?.aba){({aba,sel,iS,fm}=d);if(pronto)tela()}});
+document.fonts.ready.then(()=>pronto&&pinta());
+Promise.all(['600 50px "Space Grotesk"','700 50px "Space Grotesk"','400 30px Inter','500 30px Inter'].map(f=>document.fonts.load(f))).then(()=>pronto&&pinta()).catch(()=>{});
+const chega=(docs,cache)=>{if(cache&&!docs.length)return;const vistos=new Set;docs.forEach(d=>{const v=d.data();if(!v||!Array.isArray(v.slides)||!v.slides.length)return;const id=d.id||v.id;vistos.add(id);if(sujos.has(id)||voando.has(id))return;pecas.set(id,{...clone(v),id})});if(!cache)for(const id of[...pecas.keys()])if(!vistos.has(id)&&!sujos.has(id)&&!voando.has(id))pecas.delete(id);
+  const foco=/INPUT|TEXTAREA|SELECT/.test(document.activeElement?.tagName||'');if(!pronto||(!foco&&!ocup)){pronto=true;tela()}else if(aba==='posts')fila()};
+const usa=async n=>{try{return await self.claude?.use?.(n)||null}catch{return null}};
+const semDb=()=>{const l=local.ler();(l.pecas||[]).forEach(p=>pecas.set(p.id,p));marca={...PADRAO,...l.marca};pronto=true;avisa('Sem acesso aos posts salvos. O que você fizer fica só neste aparelho.');tela()};
+(async()=>{
+  usa('sample').then(s=>{amostra=s;if(pronto&&(aba==='criar'||mudando))tela()});usa('downloads').then(d=>baixar=d);usa('assets').then(x=>ativos=x);
+  if(!self.claude?.use){semDb();return}
+  const lento=setTimeout(()=>{if(!pronto)avisa('Os posts salvos estão demorando para abrir.','lento')},10000);
+  db=await usa('db');if(!db){clearTimeout(lento);semDb();return}
+  db.doc('config/marca').onSnapshot(s=>{if(s.exists&&!sujos.has('marca')&&!voando.has('marca')){marca={...PADRAO,...s.data()};if(pronto&&!/INPUT|TEXTAREA/.test(document.activeElement?.tagName||''))tela()}},()=>{});
+  db.collection('pecas').onSnapshot(s=>{clearTimeout(lento);if(avisoDe==='lento')avisa('');chega(s.docs,s.metadata?.fromCache)},()=>{clearTimeout(lento);avisa('Não consegui abrir os posts salvos. Recarregue a página.');});
+})();
+}
+</script>
+</body>
+</html>
