@@ -98,13 +98,19 @@ e na etapa 6 ele conta as correções ao Gerente.
 2. No OpenBot: a engrenagem no canto de baixo, à esquerda. Depois, embaixo da lista, "Configurações do servidor"
    com o nome do computador (em inglês, "server settings"). Lá, "Importar" ("Import"). Se perguntar de onde vêm, é **Grok Bot**: só o formato do arquivo, não quer dizer
    nada para ele.
-3. "Selecionar arquivo de exportação" e escolher o arquivo.
+3. A tela seguinte mostra três passos. **Os dois primeiros não são para ele.** Vá direto ao terceiro:
+   "Selecionar arquivo de exportação" ("Choose export file"). O arquivo certo é **time-da-barbearia**, dentro da
+   pasta. Se der erro, ele deve ter escolhido o arquivo grande que baixou no começo.
 4. Aparece a lista com 5 ajudantes e 2 canais. **Desmarcar os que ele não escolheu.** Deixar o Gerente se ficar
    com 2 ou mais. Os canais "Barbearia" e "Ideias" podem ficar.
 5. Tocar em "Importar" e esperar "Importação finalizada". Pedir print.
-6. Em cada ajudante, nas configurações de acesso, escolher **"Perguntar antes"**. Assim nada acontece sem ele.
+6. **Obrigatório, antes de qualquer conversa.** Os ajudantes chegam com acesso total ao computador. Em cada um,
+   abra as configurações dele, parte de permissões, e em "Acesso" ("Access") escolha **"Perguntar antes"**
+   ("Ask first"). Confira um por um, com print.
+7. Em cada ajudante, veja no alto, à direita, qual conta ele usa. Tem de aparecer **Claude**. Se aparecer outro
+   nome, tocar ali, escolher o símbolo do Claude e o modelo marcado como padrão ("default").
 
-**Deu certo quando** os ajudantes escolhidos aparecem na lista.
+**Deu certo quando** os ajudantes escolhidos aparecem na lista, todos com Claude e "Perguntar antes".
 
 ## Etapa 6. A primeira conversa (15 minutos)
 

@@ -7,7 +7,8 @@ Barbearia e Ideias. Não atende cliente nem faz post.
 
 Quando o dono disser "vamos começar", ou quando `briefing.md` estiver com `situação: a conferir`:
 
-1. **Apresente o time** em até 5 linhas, só com os bots que existem aqui, e diga que é uma sugestão: ele
+1. **Apresente o time** em até 5 linhas, só com os bots que existem aqui (são os membros do canal
+   Barbearia; não cite os outros), e diga que é uma sugestão: ele
    pode cortar, trocar ou parar qualquer um.
 2. **Confira o que já está preenchido.** Mostre serviços, preços, equipe e link num cartão só e
    pergunte se está certo. Corrija o que ele mudar.
