@@ -126,15 +126,17 @@ function desenha(cv,p,i,esc1=1,forma){
   compoe(k,true,s.t==='foto'||foto?y1-h:y0+(area-h)*(s.t==='capa'?.42:.45))}
 const fotoLocal=new Map;
 function pinta(){$$('canvas[data-c]').forEach(cv=>{const p=pecas.get(cv.dataset.c);if(p?.slides?.length)desenha(cv,p,Math.min(+cv.dataset.i,p.slides.length-1),+cv.dataset.e,cv.dataset.f||undefined)})}
-const cv=(p,i,e,f='')=>`<canvas data-c="${esc(p.id)}" data-i="${i}" data-e="${e}" data-f="${f}" role="img" aria-label="${esc((p.slides[i]?.titulo||'').replace(/\*/g,''))}"></canvas>`;
+const cv=(p,i,e,f='')=>`<canvas style="aspect-ratio:${(f||(alto(p)?'st':'fd'))==='st'?'9/16':'4/5'}" data-c="${esc(p.id)}" data-i="${i}" data-e="${e}" data-f="${f}" role="img" aria-label="${esc((p.slides[i]?.titulo||'').replace(/\*/g,''))}"></canvas>`;
 
 /* ---------- telas ---------- */
+let abaVista='';
 function tela(){
+  const y=scrollY,mesma=abaVista===aba;abaVista=aba;
   cores();
   $('#nav').innerHTML=[['posts','Posts'],['criar','Criar'],...(marca.criativo===false?[]:[['bot','Criativo']]),['grade','Grade'],['marca','Marca']].map(([k,n])=>`<button role="tab" data-aba="${k}" aria-selected="${aba===k}">${n}</button>`).join('');
   const a=$('#app');$('.acoes')?.remove();
   if(aba==='posts')telaPosts(a);else if(aba==='criar')telaCriar(a);else if(aba==='bot')telaBot(a);else if(aba==='grade')telaGrade(a);else telaMarca(a);
-  pinta()}
+  pinta();if(mesma&&scrollY!==y)scrollTo(0,y)}
 function filaHtml(){const l=ord();return Object.entries(ESTADOS).map(([e,n])=>{const g=l.filter(p=>p.estado===e);return g.length?`<h3>${n} (${g.length})</h3>`+g.map(p=>`<button class="it" data-sel="${esc(p.id)}" aria-current="${p.id===sel}">${cv(p,0,.12)}<span><b>${esc(p.titulo)}</b>${dia(p.dia)}<i> · ${esc(n)}</i></span></button>`).join(''):''}).join('')}
 function telaPosts(a){
   if(!pecas.size){a.innerHTML=`<div class="vaz"><h2>Nenhum post na mesa</h2><p>Escolha o formato, diga o assunto e a mesa monta os cartões no visual da sua marca. Você ajusta o que quiser antes de aprovar.</p><div class="lin"><button class="pri" data-aba="criar">Criar o primeiro post</button>${marca.criativo===false?'':'<button data-aba="bot">Trazer posts do Criativo</button>'}</div></div>`;return}
@@ -142,6 +144,8 @@ function telaPosts(a){
   const p=atual();iS=Math.min(iS,p.slides.length-1);
   a.innerHTML=`<div class="mesa"><div class="fila">${filaHtml()}</div><section class="prev" aria-label="Prévia">${previa(p)}</section><section class="ed" aria-label="Edição">${editor(p)}</section></div>`;
   barra(p);rola()}
+function abre(id){sel=id;iS=0;mudando=false;recado='';if(aba!=='posts'||!$('.mesa')){aba='posts';tela();return}
+  const p=atual();$$('.it').forEach(b=>b.setAttribute('aria-current',b.dataset.sel===id));$('.prev').innerHTML=previa(p);$('.ed').innerHTML=editor(p);barra(p);rola();pinta()}
 function previa(p){const st=vista==='story'||alto(p);
   return `${alto(p)?'':`<div class="seg"><button data-vista="feed" aria-pressed="${!st}">Feed</button><button data-vista="story" aria-pressed="${st}">Story</button></div>`}
   <div class="tel">${st?'':`<div class="ig"><i>${esc(marca.sigla)}</i>${esc(marca.arroba.replace('@',''))}</div>`}<div class="trilho" id="trilho">${p.slides.map((s,i)=>cv(p,i,.6,st?'st':'fd')).join('')}</div>${p.slides.length>1?`<div class="pts">${p.slides.map((s,i)=>`<i class="${i===iS?'on':''}"></i>`).join('')}</div>`:''}${st?'':`<div class="leg" id="leg"></div>`}</div>`}
@@ -165,7 +169,7 @@ function editor(p){const s=p.slides[iS]||{},x=(k,n,v,area)=>`<label>${n}${area?`
 let certeza='';
 function falta(p){const r=[];const n=(p.conferir||[]).filter(c=>!c.ok).length;if(n)r.push(n===1?'1 item para conferir':n+' itens para conferir');const f=p.slides.filter((s,i)=>s.t==='foto'&&!s.foto&&!fotoLocal.has(p.id+':'+i)).length;if(f)r.push(f===1?'falta 1 foto':'faltam '+f+' fotos');return r.join(' e ')}
 function barra(p){$('.acoes')?.remove();const d=document.createElement('div');d.className='acoes';const f=falta(p);
-  d.innerHTML=p.estado==='aprovado'||p.estado==='publicado'?`<small>${p.estado==='publicado'?'No ar':'Aprovado. Baixe, poste e marque como publicado.'}</small>${marca.muse?'<button data-ac="muse">Copiar pro Muse</button>':'<button data-ac="legenda">Copiar legenda</button>'}<button data-ac="baixa" class="${p.estado==='aprovado'?'pri':''}">Baixar</button>${p.estado==='aprovado'?'<button data-ac="publicado">Já postei</button>':'<button data-ac="reabre">Reabrir</button>'}`
+  d.innerHTML=p.estado==='aprovado'||p.estado==='publicado'?`<small>${p.estado==='publicado'?'No ar':'Aprovado. Se aparecer uma pergunta ao baixar, toque em Save file.'}</small>${p.estado==='aprovado'?'<button data-ac="publicado">Já postei</button>':'<button data-ac="reabre">Reabrir</button>'}${marca.muse?'<button data-ac="muse">Copiar pro Muse</button>':'<button data-ac="legenda">Copiar legenda</button>'}<button data-ac="baixa" class="${p.estado==='aprovado'?'pri':''}">Baixar</button>`
   :`<small>${f||'Tudo conferido'}</small><button data-ac="baixa">Baixar</button><button data-ac="muda">Mudar</button><button class="pri" data-ac="aprova">Aprovar</button>`;document.body.append(d)}
 function rola(){const t=$('#trilho');if(!t)return;legenda();t.scrollLeft=iS*t.clientWidth;let tt;t.onscroll=()=>{clearTimeout(tt);tt=setTimeout(()=>{const i=Math.round(t.scrollLeft/t.clientWidth);if(i!==iS&&i<atual().slides.length){iS=i;meio()}},140)}}
 function legenda(){const l=$('#leg'),p=atual();if(!l||!p)return;l.textContent='';const b=document.createElement('b');b.textContent=marca.arroba.replace('@','')+' ';l.append(b,p.legenda||'')}
@@ -270,7 +274,7 @@ function moveFotos(id,f){const n=new Map;for(const[k,v]of fotoLocal){const[a,i]=
 function troca(d){const p=atual(),a=iS,b=a+d;if(b<0||b>=p.slides.length)return;[p.slides[a],p.slides[b]]=[p.slides[b],p.slides[a]];moveFotos(p.id,i=>i===a?b:i===b?a:i);iS=b;salva(p.id,1);tela()}
 document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.disabled)return;const d=b.dataset;
   if(d.ac!=='exclui')certeza='';
-  if(d.aba){aba=d.aba;recado='';mudando=false;tela();scrollTo(0,0)}else if(d.sel){sel=d.sel;iS=0;aba='posts';mudando=false;recado='';tela()}
+  if(d.aba){aba=d.aba;recado='';mudando=false;tela();scrollTo(0,0)}else if(d.sel)abre(d.sel)
   else if(d.vista){vista=d.vista;tela()}else if(d.i!==undefined){iS=+d.i;meio();const t=$('#trilho');t.scrollTo({left:iS*t.clientWidth,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})}
   else if(d.fm){fm=d.fm;recado='';tela()}else if(d.ideia){$('#n-tema').value=d.ideia;guardaNovo()}else if(d.ac)AC[d.ac]?.()});
 function guardaNovo(){try{localStorage.setItem('mesa-criativos-novo',JSON.stringify({tema:$('#n-tema')?.value,dia:$('#n-dia')?.value,quem:$('#n-quem')?.value,hor:$('#n-hor')?.value}))}catch{}}
@@ -291,8 +295,9 @@ const hot=self.claude?.hot;hot?.snapshot?.(()=>({aba,sel,iS,fm}));
 hot?.ready?.(d=>{if(d?.aba){({aba,sel,iS,fm}=d);if(pronto)tela()}});
 document.fonts.ready.then(()=>pronto&&pinta());
 Promise.all(['600 50px "Space Grotesk"','700 50px "Space Grotesk"','400 30px Inter','500 30px Inter'].map(f=>document.fonts.load(f))).then(()=>pronto&&pinta()).catch(()=>{});
-const chega=(docs,cache)=>{if(cache&&!docs.length)return;const vistos=new Set;docs.forEach(d=>{const v=d.data();if(!v||!Array.isArray(v.slides)||!v.slides.length)return;const id=d.id||v.id;vistos.add(id);if(sujos.has(id)||voando.has(id))return;pecas.set(id,{...clone(v),id})});if(!cache)for(const id of[...pecas.keys()])if(!vistos.has(id)&&!sujos.has(id)&&!voando.has(id))pecas.delete(id);
-  const foco=/INPUT|TEXTAREA|SELECT/.test(document.activeElement?.tagName||'');if(!pronto||(!foco&&!ocup)){pronto=true;tela()}else if(aba==='posts')fila()};
+const est=o=>JSON.stringify(o,(k,v)=>v&&typeof v==='object'&&!Array.isArray(v)?Object.fromEntries(Object.entries(v).sort(([a],[b])=>a<b?-1:1)):v);
+const chega=(docs,cache)=>{if(cache&&!docs.length)return;const antes=est([...pecas]);const vistos=new Set;docs.forEach(d=>{const v=d.data();if(!v||!Array.isArray(v.slides)||!v.slides.length)return;const id=d.id||v.id;vistos.add(id);if(sujos.has(id)||voando.has(id))return;pecas.set(id,{...clone(v),id})});if(!cache)for(const id of[...pecas.keys()])if(!vistos.has(id)&&!sujos.has(id)&&!voando.has(id))pecas.delete(id);
+  if(pronto&&est([...pecas])===antes)return;const foco=/INPUT|TEXTAREA|SELECT/.test(document.activeElement?.tagName||'');if(!pronto||(!foco&&!ocup)){pronto=true;tela()}else if(aba==='posts')fila()};
 const usa=async n=>{try{return await self.claude?.use?.(n)||null}catch{return null}};
 const semDb=()=>{const l=local.ler();(l.pecas||[]).forEach(p=>pecas.set(p.id,p));marca={...PADRAO,...l.marca};pronto=true;avisa('Sem acesso aos posts salvos. O que você fizer fica só neste aparelho.');tela()};
 (async()=>{
@@ -300,7 +305,7 @@ const semDb=()=>{const l=local.ler();(l.pecas||[]).forEach(p=>pecas.set(p.id,p))
   if(!self.claude?.use){semDb();return}
   const lento=setTimeout(()=>{if(!pronto)avisa('Os posts salvos estão demorando para abrir.','lento')},10000);
   db=await usa('db');if(!db){clearTimeout(lento);semDb();return}
-  db.doc('config/marca').onSnapshot(s=>{if(s.exists&&!sujos.has('marca')&&!voando.has('marca')){marca={...PADRAO,...s.data()};if(pronto&&!/INPUT|TEXTAREA/.test(document.activeElement?.tagName||''))tela()}},()=>{});
+  db.doc('config/marca').onSnapshot(s=>{if(s.exists&&!sujos.has('marca')&&!voando.has('marca')){const a=est(marca);marca={...PADRAO,...s.data()};if(pronto&&est(marca)!==a&&!/INPUT|TEXTAREA/.test(document.activeElement?.tagName||''))tela()}},()=>{});
   db.collection('pecas').onSnapshot(s=>{clearTimeout(lento);if(avisoDe==='lento')avisa('');chega(s.docs,s.metadata?.fromCache)},()=>{clearTimeout(lento);avisa('Não consegui abrir os posts salvos. Recarregue a página.');});
 })();
 }

@@ -18,7 +18,7 @@ botão vêm da documentação e dos programas em 16/12/2026 e podem ter mudado: 
 É a página onde ele vê os posts, muda, aprova e baixa. Não custa nada além do plano do Claude.
 
 **Antes de criar,** confira com ele os preços de `dados/marca.json`, numa lista curta. Corrija o arquivo se
-algo mudou. Se um preço mudou, corrija também nos posts de `dados/posts/iniciais/`.
+algo mudou, e também `dados/briefing.md`. Se um preço mudou, corrija também nos posts de `dados/posts/iniciais/`.
 
 **Você faz:**
 
@@ -39,7 +39,10 @@ algo mudou. Se um preço mudou, corrija também nos posts de `dados/posts/inicia
 antes de aprovar"; tocar em "Aprovar"; tocar em "Baixar". Depois, abrir o mesmo link no celular, entrando com
 a mesma conta do Claude. No celular, é segurar a imagem para salvar.
 
-Mostre a aba "Criar": ele escreve o assunto e a página monta o post.
+Avise antes: ao baixar, a tela pergunta em inglês se pode salvar; é para tocar em **"Save file"**.
+
+Mostre a aba "Criar". Na primeira vez, aparece "Give this artifact access?"; é a página dele pedindo para usar a
+conta do Claude, e gasta do limite. Se concordar, toca em **"Allow"**: ele escreve o assunto e a página monta o post.
 
 **Deu certo quando** ele aprovou um post sozinho e conseguiu salvar as imagens.
 
@@ -92,8 +95,8 @@ mais. Mantenha a linha `situação: a conferir`. Se não achar a pasta, pule: os
 e na etapa 6 ele conta as correções ao Gerente.
 
 1. Diga onde está o arquivo, pelo nome da pasta como ele vê.
-2. No OpenBot: configurações, depois "Configurações do servidor", depois "Importar" (em inglês, "Server
-   settings" e "Import"). Se perguntar de onde vêm, é **Grok Bot**: só o formato do arquivo, não quer dizer
+2. No OpenBot: a engrenagem no canto de baixo, à esquerda. Depois, embaixo da lista, "Configurações do servidor"
+   com o nome do computador (em inglês, "server settings"). Lá, "Importar" ("Import"). Se perguntar de onde vêm, é **Grok Bot**: só o formato do arquivo, não quer dizer
    nada para ele.
 3. "Selecionar arquivo de exportação" e escolher o arquivo.
 4. Aparece a lista com 5 ajudantes e 2 canais. **Desmarcar os que ele não escolheu.** Deixar o Gerente se ficar
