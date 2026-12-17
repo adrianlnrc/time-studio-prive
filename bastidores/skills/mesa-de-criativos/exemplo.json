@@ -1,0 +1,47 @@
+{
+ "id": "2027-01-11-pomada-ou-cera",
+ "titulo": "Pomada ou cera",
+ "formato": "carrossel",
+ "dia": "2027-01-11",
+ "roteiro": "",
+ "legenda": "O corte saiu bom. Em casa, ninguém acerta.\nArrasta para ver qual usar.\nO link para marcar está na bio.",
+ "conferir": [
+  "É assim que você explica a diferença na cadeira?"
+ ],
+ "slides": [
+  {
+   "t": "capa",
+   "rotulo": "Finalização",
+   "titulo": "Pomada ou cera: *qual é a sua?*",
+   "texto": "Depende do efeito que você quer."
+  },
+  {
+   "t": "lista",
+   "rotulo": "Finalização",
+   "titulo": "Escolha pelo efeito",
+   "itens": "Natural | sem brilho | pomada matte\nMolhado | com brilho | pomada à base de água\nBagunçado | com textura | cera ou pó",
+   "texto": ""
+  },
+  {
+   "t": "texto",
+   "rotulo": "Finalização",
+   "titulo": "Comece com pouco",
+   "texto": "Espalhe na palma da mão antes de passar. Dá para pôr mais; tirar é mais difícil.",
+   "fonte": ""
+  },
+  {
+   "t": "texto",
+   "rotulo": "Finalização",
+   "titulo": "De trás para a frente",
+   "texto": "Comece pela parte de trás, onde tem mais cabelo. A franja fica com o que sobrou na mão.",
+   "fonte": ""
+  },
+  {
+   "t": "fim",
+   "rotulo": "Agenda",
+   "titulo": "A gente te mostra *na cadeira*.",
+   "texto": "",
+   "chamada": "Marque pelo link da bio"
+  }
+ ]
+}

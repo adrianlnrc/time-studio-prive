@@ -1,0 +1,35 @@
+{
+ "pasta": "barbearia",
+ "fuso": "America/Sao_Paulo",
+ "memorias": [
+  "O dono da barbearia corta cabelo o dia todo: respostas curtas, no máximo 2 decisões por vez, sempre com recomendação.",
+  "A memória do time é a pasta barbearia/ na pasta compartilhada do OpenBot. Decisão vai para decisoes.md e gosto para gosto.md, nunca só para a memória.",
+  "Nada chega a cliente nem ao Instagram sem o ok do dono em cartão. Quem publica e quem envia mensagem é ele."
+ ],
+ "agentes": [
+  {"key": "gerente", "name": "Gerente", "title": "Resumo do dia e decisões", "skills": [],
+   "rotinas": [{"name": "Resumo do dia", "secao": "resumo do dia", "schedule": {"kind": "custom", "expression": "15 8 * * 1-6"}}]},
+  {"key": "criativo", "name": "Criativo", "title": "Instagram e Mesa de criativos", "skills": ["mesa-de-criativos", "criativos-em-video"],
+   "rotinas": [
+    {"name": "Pauta da semana", "secao": "pauta da semana", "schedule": {"kind": "weekly", "weekday": 1, "time": "08:30"}},
+    {"name": "Post do dia", "secao": "post do dia", "schedule": {"kind": "custom", "expression": "15 9 * * 1-6"}},
+    {"name": "O que funcionou", "secao": "o que funcionou", "schedule": {"kind": "weekly", "weekday": 5, "time": "16:00"}}]},
+  {"key": "recepcao", "name": "Recepção", "title": "Confirmação, horários vagos e respostas", "skills": ["sistema-de-agenda"],
+   "rotinas": [
+    {"name": "Confirmar amanhã", "secao": "confirmar amanhã", "schedule": {"kind": "custom", "expression": "0 18 * * 1-6"}},
+    {"name": "Quem não respondeu", "secao": "quem não respondeu", "schedule": {"kind": "custom", "expression": "30 9,13 * * 1-6"}}]},
+  {"key": "clientes", "name": "Clientes", "title": "Retorno, avaliação e pacotes", "skills": ["sistema-de-agenda"],
+   "rotinas": [
+    {"name": "Quem passou do prazo", "secao": "quem passou do prazo", "active": false, "schedule": {"kind": "weekly", "weekday": 2, "time": "10:00"}},
+    {"name": "Primeira visita", "secao": "primeira visita", "active": false, "schedule": {"kind": "custom", "expression": "0 11 * * 2-6"}}]},
+  {"key": "caixa", "name": "Caixa", "title": "Fechamento, comissão e preço", "skills": ["sistema-de-agenda"],
+   "rotinas": [
+    {"name": "Fechamento do dia", "secao": "fechamento do dia", "active": false, "schedule": {"kind": "custom", "expression": "15 20 * * 1-6"}},
+    {"name": "Fechamento do mês", "secao": "fechamento do mês", "active": false, "schedule": {"kind": "monthly", "day": 1, "time": "09:30"}}]}
+ ],
+ "canais": [
+  {"key": "barbearia", "name": "Barbearia", "title": "O dia a dia do time", "lead": "gerente",
+   "rotinas": [{"name": "Reunião de segunda", "secao": "reunião de segunda", "schedule": {"kind": "weekly", "weekday": 1, "time": "09:00"}}]},
+  {"key": "ideias", "name": "Ideias", "title": "Ideias do dono, com a conta de cada área", "lead": "gerente", "rotinas": []}
+ ]
+}
