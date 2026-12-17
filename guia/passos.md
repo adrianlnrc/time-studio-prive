@@ -104,9 +104,10 @@ e na etapa 6 ele conta as correções ao Gerente.
 4. Aparece a lista com 5 ajudantes e 2 canais. **Desmarcar os que ele não escolheu.** Deixar o Gerente se ficar
    com 2 ou mais. Os canais "Barbearia" e "Ideias" podem ficar.
 5. Tocar em "Importar" e esperar "Importação finalizada". Pedir print.
-6. **Obrigatório, antes de qualquer conversa.** Os ajudantes chegam com acesso total ao computador. Em cada um,
-   abra as configurações dele, parte de permissões, e em "Acesso" ("Access") escolha **"Perguntar antes"**
-   ("Ask first"). Confira um por um, com print.
+6. **Obrigatório, antes de qualquer conversa.** Os ajudantes chegam com acesso total ao computador. Em cada um:
+   abrir o ajudante, tocar no último botão do alto, à direita (abre um painel), depois "Agent settings", descer
+   até "Permissions". Em "Access", escolher **"Perguntar antes"** ("Ask first"), e desligar "Computer Use".
+   Confira um por um, com print.
 7. Em cada ajudante, veja no alto, à direita, qual conta ele usa. Tem de aparecer **Claude**. Se aparecer outro
    nome, tocar ali, escolher o símbolo do Claude e o modelo marcado como padrão ("default").
 

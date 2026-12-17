@@ -3,7 +3,7 @@
 | Ele diz | O que fazer |
 |---|---|
 | "Mudou um preço" | Na Mesa, aba "Marca", ele muda. Nos ajudantes, é dizer ao Gerente: "o corte agora é R$ 60" |
-| "Quero tirar um ajudante" | No OpenBot, abrir o ajudante e arquivar ou excluir. Antes, confira se outro depende dele |
+| "Quero tirar um ajudante" | No OpenBot: abrir o ajudante, o último botão do alto à direita, "Agent settings", descer até "Advanced" e "Delete agent". Aparece "Undo" por alguns segundos, se ele se arrepender |
 | "Quero um que eu não trouxe" | Repetir a etapa 5 e marcar só o que falta. Os que já existem ficam desmarcados, para não duplicar |
 | "Não gostei do jeito que ele fala" | Dizer ao próprio ajudante: "gosto assim: ...". Ele anota e mostra antes de guardar |
 | "Quero mudar o que ele faz" | Leia o papel em `OpenBot/Shared/barbearia/time/`, na pasta do usuário dele, mostre a mudança em palavras simples e, com o sim, altere lá |
